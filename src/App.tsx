@@ -40,7 +40,7 @@ import { auth, db } from "./firebase";
 const BUSINESS_CONFIG = {
   name: "Attitude Store",
   tagline: "Reservas Online • Fitting de Zapatillas",
-  address: "Agenda tu Cita",
+  address: "La Trigaleña, Valencia, Carabobo",
   mapsUrl: "maps.app.goo.gl/https://www.google.com/maps/place/Attitude+Store+Venezuela/@10.2074512,-67.9911567,20z/data=!4m15!1m8!3m7!1s0x8e805d70baa7ea67:0x672d68042cf2bba2!2sLa+Trigale%C3%B1a,+Valencia+2001,+Carabobo!3b1!8m2!3d10.2074526!4d-67.9955852!16s%2Fg%2F1td219j1!3m5!1s0x3cbc5773bd39deb:0x4ad41ee31a2a0db9!8m2!3d10.2074247!4d-67.9908112!16s%2Fg%2F11rqkyf21d?entry=ttu&g_ep=EgoyMDI2MTIxNC4wIKXMDSoASAFQAw%3D%3D",
   whatsappNumber: "584244738500",
   timeSlots: [
