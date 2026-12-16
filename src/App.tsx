@@ -41,7 +41,7 @@ const BUSINESS_CONFIG = {
   name: "BLADDECUT STUDIO",
   tagline: "RESERVAS ONLINE • ESTILO & PRECISIÓN",
   address: "Atención con cita previa",
-  whatsappNumber: "584120000000",
+  whatsappNumber: "584244738500",
   timeSlots: [
     "09:00",
     "10:00",
