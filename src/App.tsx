@@ -38,8 +38,8 @@ import {
 import { auth, db } from "./firebase";
 
 const BUSINESS_CONFIG = {
-  name: "BLADDECUT STUDIO",
-  tagline: "RESERVAS ONLINE • ESTILO & PRECISIÓN",
+  name: "Attitude Store",
+  tagline: "Reservas Online • Fitting de Zapatillas",
   address: "Atención con cita previa",
   whatsappNumber: "584244738500",
   timeSlots: [
