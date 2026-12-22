@@ -11,7 +11,6 @@ import {
   MapPin,
   MessageCircle,
   Plus,
-  Scissors,
   ShieldCheck,
   Sparkles,
   Trash2,
@@ -41,8 +40,12 @@ const BUSINESS_CONFIG = {
   name: "Attitude Store",
   tagline: "Reservas Online • Fitting de Zapatillas",
   address: "La Trigaleña, Valencia, Carabobo",
-  mapsUrl: "mapsUrl: "https://www.google.com/maps/place/Attitude+Store+Venezuela/@10.2074512,-67.9911567,20z",",
-  whatsappNumber: "584244738500",
+  mapsUrl:
+    "https://www.google.com/maps/place/Attitude+Store+Venezuela/@10.2074247,-67.9933861,17z/data=!3m1!4b1!4m6!3m5!1s0x3cbc5773bd39deb:0x4ad41ee31a2a0db9!8m2!3d10.2074247!4d-67.9908112!16s%2Fg%2F11rqkyf21d?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  whatsappNumber: "584244118989",
+  logoUrl: "/logo.png",
+  accentColor: "#d98d79",
+  accentTextOnSolid: "#ffffff",
   timeSlots: [
     "09:00",
     "10:00",
@@ -128,6 +131,7 @@ export default function App() {
   const [barbers, setBarbers] = useState<BarberItem[]>([]);
   const [appointments, setAppointments] = useState<AppointmentItem[]>([]);
   const [loadingData, setLoadingData] = useState(true);
+  const [logoError, setLogoError] = useState(false);
 
   const [selectedServiceId, setSelectedServiceId] = useState<string>("");
   const [selectedBarberName, setSelectedBarberName] = useState<string>("");
@@ -153,6 +157,15 @@ export default function App() {
   const [svcDuration, setSvcDuration] = useState("45");
   const [svcCategory, setSvcCategory] = useState("Cabello");
   const [svcDesc, setSvcDesc] = useState("");
+
+  const themeVars = useMemo(
+    () =>
+      ({
+        "--brand": BUSINESS_CONFIG.accentColor,
+        "--brand-contrast": BUSINESS_CONFIG.accentTextOnSolid,
+      }) as React.CSSProperties,
+    []
+  );
 
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, (currentUser) => {
@@ -374,58 +387,75 @@ export default function App() {
     [appointments]
   );
 
+  const confirmedCount = useMemo(
+    () => appointments.filter((a) => a.status === "confirmada").length,
+    [appointments]
+  );
+
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col">
-      <header className="sticky top-0 z-30 border-b border-zinc-800/90 bg-zinc-950/90 backdrop-blur">
+    <div style={themeVars} className="min-h-screen bg-white text-zinc-900 flex flex-col">
+      <header className="sticky top-0 z-30 border-b border-zinc-200 bg-white/95 backdrop-blur">
         <div className="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-pink-500/15 border border-pink-500/40 flex items-center justify-center text-pink-400">
-              <Scissors className="w-5 h-5" />
+            <div
+              className="h-10 w-10 rounded-xl border flex items-center justify-center overflow-hidden"
+              style={{
+                borderColor: "color-mix(in srgb, var(--brand) 40%, transparent)",
+                backgroundColor: "color-mix(in srgb, var(--brand) 10%, transparent)",
+                color: "var(--brand)",
+              }}
+            >
+              {!logoError ? (
+                <img
+                  src={BUSINESS_CONFIG.logoUrl}
+                  alt={`Logo de ${BUSINESS_CONFIG.name}`}
+                  className="w-full h-full object-cover"
+                  onError={() => setLogoError(true)}
+                />
+              ) : (
+                <Sparkles className="w-5 h-5" />
+              )}
             </div>
             <div>
-              <span className="block text-[10px] tracking-[0.22em] text-pink-400 font-semibold uppercase">
+              <span
+                className="block text-[10px] tracking-[0.22em] font-semibold uppercase"
+                style={{ color: "var(--brand)" }}
+              >
                 {BUSINESS_CONFIG.tagline}
               </span>
-              <h1 className="text-lg font-bold tracking-tight text-white">
+              <h1 className="text-lg font-bold tracking-tight text-zinc-950">
                 {BUSINESS_CONFIG.name}
               </h1>
             </div>
           </div>
 
-          <nav className="flex items-center gap-1.5 bg-zinc-900 p-1 rounded-xl border border-zinc-800">
-            <button
-              onClick={() => setActiveTab("reservar")}
-              className={`px-3.5 py-1.5 rounded-lg text-sm font-medium transition flex items-center gap-1.5 ${
-                activeTab === "reservar"
-                  ? "bg-pink-500 text-zinc-950 font-semibold"
-                  : "text-zinc-300 hover:text-white"
-              }`}
-            >
-              <Calendar className="w-4 h-4" />
-              Reservar
-            </button>
-            <button
-              onClick={() => setActiveTab("mis-citas")}
-              className={`px-3.5 py-1.5 rounded-lg text-sm font-medium transition flex items-center gap-1.5 ${
-                activeTab === "mis-citas"
-                  ? "bg-pink-500 text-zinc-950 font-semibold"
-                  : "text-zinc-300 hover:text-white"
-              }`}
-            >
-              <Clock className="w-4 h-4" />
-              Mis Citas
-            </button>
-            <button
-              onClick={() => setActiveTab("admin")}
-              className={`px-3.5 py-1.5 rounded-lg text-sm font-medium transition flex items-center gap-1.5 ${
-                activeTab === "admin"
-                  ? "bg-pink-500 text-zinc-950 font-semibold"
-                  : "text-zinc-300 hover:text-white"
-              }`}
-            >
-              <Lock className="w-4 h-4" />
-              Propietario
-            </button>
+          <nav className="flex items-center gap-1.5 bg-zinc-100 p-1 rounded-xl border border-zinc-200">
+            {(
+              [
+                ["reservar", "Reservar", Calendar],
+                ["mis-citas", "Mis Citas", Clock],
+                ["admin", "Propietario", Lock],
+              ] as const
+            ).map(([tab, label, Icon]) => {
+              const active = activeTab === tab;
+              return (
+                <button
+                  key={tab}
+                  onClick={() => setActiveTab(tab)}
+                  style={
+                    active
+                      ? { backgroundColor: "var(--brand)", color: "var(--brand-contrast)" }
+                      : undefined
+                  }
+                  className={`px-3.5 py-1.5 rounded-lg text-sm font-medium transition flex items-center gap-1.5 ${
+                    active ? "font-semibold" : "text-zinc-700 hover:text-zinc-950"
+                  }`}
+                >
+                  <Icon className="w-4 h-4" />
+                  {label}
+                </button>
+              );
+            })}
           </nav>
         </div>
       </header>
@@ -433,26 +463,43 @@ export default function App() {
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 py-8">
         {activeTab === "reservar" && (
           <div className="space-y-10">
-            <section className="rounded-3xl border border-zinc-800 bg-gradient-to-br from-zinc-900 via-zinc-950 to-pink-950/20 p-6 md:p-10">
+            <section
+              className="rounded-3xl border border-zinc-200 p-6 md:p-10"
+              style={{
+                background:
+                  "linear-gradient(135deg, #ffffff 0%, #fafafa 60%, color-mix(in srgb, var(--brand) 12%, #ffffff) 100%)",
+              }}
+            >
               <div className="max-w-2xl space-y-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/10 border border-pink-500/30 text-pink-300 text-xs font-medium">
+                <div
+                  className="inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-medium"
+                  style={{
+                    borderColor: "color-mix(in srgb, var(--brand) 35%, transparent)",
+                    backgroundColor: "color-mix(in srgb, var(--brand) 12%, transparent)",
+                    color: "var(--brand)",
+                  }}
+                >
                   <Sparkles className="w-3.5 h-3.5" />
                   Agenda disponible en tiempo real
                 </div>
-                <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
+                <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-zinc-950 leading-tight">
                   Reserva tu turno en segundos.
                 </h2>
-                <p className="text-zinc-400 text-base md:text-lg">
+                <p className="text-zinc-600 text-base md:text-lg">
                   Elige tu servicio, selecciona fecha y hora libre, y confirma tu cita.
                 </p>
-                <div className="pt-2 flex flex-wrap items-center gap-4 text-sm text-zinc-400">
+                <div className="pt-2 flex flex-wrap items-center gap-4 text-sm text-zinc-700">
                   <a
                     href={BUSINESS_CONFIG.mapsUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 hover:text-amber-300 underline decoration-amber-500/50 underline-offset-4 transition"
+                    className="inline-flex items-center gap-1.5 underline underline-offset-4 transition hover:opacity-80"
+                    style={{
+                      color: "var(--brand)",
+                      textDecorationColor: "color-mix(in srgb, var(--brand) 55%, transparent)",
+                    }}
                   >
-                    <MapPin className="w-4 h-4 text-amber-400" />
+                    <MapPin className="w-4 h-4" />
                     {BUSINESS_CONFIG.address} (Ver en Google Maps)
                   </a>
                 </div>
@@ -460,13 +507,13 @@ export default function App() {
             </section>
 
             {lastTicket && (
-              <div className="rounded-2xl border border-emerald-500/40 bg-emerald-950/25 p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="rounded-2xl border border-emerald-300 bg-emerald-50 p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-emerald-400 font-semibold">
+                  <div className="flex items-center gap-2 text-emerald-700 font-semibold">
                     <CheckCircle2 className="w-5 h-5" />
                     ¡Cita registrada! Código #{lastTicket.id.slice(0, 6).toUpperCase()}
                   </div>
-                  <p className="text-sm text-zinc-200">
+                  <p className="text-sm text-zinc-800">
                     <strong>{lastTicket.clientName}</strong> — {lastTicket.serviceName} con{" "}
                     <strong>{lastTicket.barberName}</strong> el{" "}
                     <strong>{lastTicket.date}</strong> a las <strong>{lastTicket.time}</strong> ($
@@ -478,14 +525,14 @@ export default function App() {
                     href={buildWhatsappUrl(lastTicket)}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold text-sm transition"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition"
                   >
                     <MessageCircle className="w-4 h-4" />
                     Enviar por WhatsApp
                   </a>
                   <button
                     onClick={() => setLastTicket(null)}
-                    className="px-4 py-2.5 rounded-xl border border-zinc-700 text-sm text-zinc-300 hover:bg-zinc-800 transition"
+                    className="px-4 py-2.5 rounded-xl border border-zinc-300 text-sm text-zinc-700 hover:bg-zinc-100 transition"
                   >
                     Cerrar
                   </button>
@@ -496,14 +543,14 @@ export default function App() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               <div className="lg:col-span-7 space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-xl font-bold text-white">1. Selecciona un servicio</h3>
-                  <span className="text-xs text-zinc-400">
+                  <h3 className="text-xl font-bold text-zinc-950">1. Selecciona un servicio</h3>
+                  <span className="text-xs text-zinc-500">
                     {services.length} servicios disponibles
                   </span>
                 </div>
 
                 {loadingData ? (
-                  <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-8 text-center text-zinc-400">
+                  <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-8 text-center text-zinc-500">
                     Cargando servicios...
                   </div>
                 ) : (
@@ -515,29 +562,46 @@ export default function App() {
                           key={srv.id}
                           type="button"
                           onClick={() => setSelectedServiceId(srv.id)}
+                          style={
+                            active
+                              ? {
+                                  borderColor: "var(--brand)",
+                                  backgroundColor: "color-mix(in srgb, var(--brand) 9%, #ffffff)",
+                                }
+                              : undefined
+                          }
                           className={`text-left rounded-2xl p-5 border transition flex flex-col justify-between gap-3 ${
                             active
-                              ? "border-pink-400 bg-pink-500/10 shadow-lg shadow-pink-500/5"
-                              : "border-zinc-800 bg-zinc-900/60 hover:border-zinc-700"
+                              ? "shadow-md"
+                              : "border-zinc-200 bg-white hover:border-zinc-300"
                           }`}
                         >
                           <div className="space-y-1.5">
                             <div className="flex items-center justify-between gap-2">
-                              <span className="text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-zinc-800 text-pink-300 font-medium">
+                              <span
+                                className="text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full font-medium"
+                                style={{
+                                  backgroundColor: "color-mix(in srgb, var(--brand) 14%, transparent)",
+                                  color: "var(--brand)",
+                                }}
+                              >
                                 {srv.category}
                               </span>
-                              <span className="text-xs text-zinc-400">{srv.durationMin} min</span>
+                              <span className="text-xs text-zinc-500">{srv.durationMin} min</span>
                             </div>
-                            <h4 className="text-base font-bold text-white">{srv.name}</h4>
-                            <p className="text-xs text-zinc-400 leading-relaxed">
+                            <h4 className="text-base font-bold text-zinc-950">{srv.name}</h4>
+                            <p className="text-xs text-zinc-600 leading-relaxed">
                               {srv.description}
                             </p>
                           </div>
-                          <div className="pt-2 border-t border-zinc-800/80 flex items-center justify-between">
-                            <span className="text-lg font-extrabold text-pink-400">
+                          <div className="pt-2 border-t border-zinc-200/80 flex items-center justify-between">
+                            <span
+                              className="text-lg font-extrabold"
+                              style={{ color: "var(--brand)" }}
+                            >
                               ${srv.price}
                             </span>
-                            <span className="text-xs font-medium text-zinc-300 inline-flex items-center gap-1">
+                            <span className="text-xs font-medium text-zinc-700 inline-flex items-center gap-1">
                               {active ? "Seleccionado" : "Elegir"}
                               <ChevronRight className="w-3.5 h-3.5" />
                             </span>
@@ -551,24 +615,24 @@ export default function App() {
 
               <form
                 onSubmit={handleCreateBooking}
-                className="lg:col-span-5 rounded-3xl border border-zinc-800 bg-zinc-900/70 p-6 space-y-5"
+                className="lg:col-span-5 rounded-3xl border border-zinc-200 bg-white p-6 space-y-5 shadow-sm"
               >
                 <div>
-                  <h3 className="text-xl font-bold text-white">2. Agenda tu turno</h3>
-                  <p className="text-xs text-zinc-400 mt-0.5">
+                  <h3 className="text-xl font-bold text-zinc-950">2. Agenda tu turno</h3>
+                  <p className="text-xs text-zinc-500 mt-0.5">
                     Los horarios ocupados se bloquean automáticamente.
                   </p>
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-                    <Users className="w-3.5 h-3.5 text-pink-400" />
+                  <label className="text-xs font-semibold uppercase tracking-wider text-zinc-600 flex items-center gap-1.5">
+                    <Users className="w-3.5 h-3.5" style={{ color: "var(--brand)" }} />
                     Especialista
                   </label>
                   <select
                     value={selectedBarberName}
                     onChange={(e) => setSelectedBarberName(e.target.value)}
-                    className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400"
+                    className="w-full rounded-xl bg-zinc-50 border border-zinc-300 px-3.5 py-2.5 text-sm text-zinc-950 focus:outline-none"
                   >
                     {barbers.map((b) => (
                       <option key={b.id} value={b.name}>
@@ -579,8 +643,8 @@ export default function App() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5 text-pink-400" />
+                  <label className="text-xs font-semibold uppercase tracking-wider text-zinc-600 flex items-center gap-1.5">
+                    <Calendar className="w-3.5 h-3.5" style={{ color: "var(--brand)" }} />
                     Fecha
                   </label>
                   <input
@@ -588,13 +652,13 @@ export default function App() {
                     min={getTodayISO()}
                     value={selectedDate}
                     onChange={(e) => setSelectedDate(e.target.value)}
-                    className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400"
+                    className="w-full rounded-xl bg-zinc-50 border border-zinc-300 px-3.5 py-2.5 text-sm text-zinc-950 focus:outline-none"
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-pink-400" />
+                  <label className="text-xs font-semibold uppercase tracking-wider text-zinc-600 flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5" style={{ color: "var(--brand)" }} />
                     Horarios disponibles
                   </label>
                   <div className="grid grid-cols-3 gap-2">
@@ -607,12 +671,21 @@ export default function App() {
                           type="button"
                           disabled={taken}
                           onClick={() => setSelectedTime(slot)}
+                          style={
+                            picked && !taken
+                              ? {
+                                  backgroundColor: "var(--brand)",
+                                  borderColor: "var(--brand)",
+                                  color: "var(--brand-contrast)",
+                                }
+                              : undefined
+                          }
                           className={`py-2 rounded-xl text-xs font-semibold border transition ${
                             taken
-                              ? "border-zinc-800/60 bg-zinc-950/40 text-zinc-600 line-through cursor-not-allowed"
+                              ? "border-zinc-200 bg-zinc-100 text-zinc-400 line-through cursor-not-allowed"
                               : picked
-                              ? "border-pink-400 bg-pink-500 text-zinc-950"
-                              : "border-zinc-800 bg-zinc-950 text-zinc-200 hover:border-pink-500/50"
+                              ? ""
+                              : "border-zinc-300 bg-white text-zinc-800 hover:bg-zinc-50"
                           }`}
                         >
                           {slot}
@@ -624,44 +697,44 @@ export default function App() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                   <div className="space-y-1">
-                    <label className="text-xs font-medium text-zinc-400">Tu nombre</label>
+                    <label className="text-xs font-medium text-zinc-600">Tu nombre</label>
                     <div className="relative">
-                      <User className="w-4 h-4 text-zinc-500 absolute left-3 top-3" />
+                      <User className="w-4 h-4 text-zinc-400 absolute left-3 top-3" />
                       <input
                         type="text"
                         placeholder="Ej. Carlos Pérez"
                         value={clientName}
                         onChange={(e) => setClientName(e.target.value)}
-                        className="w-full rounded-xl bg-zinc-950 border border-zinc-800 pl-9 pr-3 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400"
+                        className="w-full rounded-xl bg-zinc-50 border border-zinc-300 pl-9 pr-3 py-2.5 text-sm text-zinc-950 focus:outline-none"
                       />
                     </div>
                   </div>
                   <div className="space-y-1">
-                    <label className="text-xs font-medium text-zinc-400">Teléfono / WhatsApp</label>
+                    <label className="text-xs font-medium text-zinc-600">Teléfono / WhatsApp</label>
                     <input
                       type="tel"
                       placeholder="Ej. 0412-0000000"
                       value={clientPhone}
                       onChange={(e) => setClientPhone(e.target.value)}
-                      className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400"
+                      className="w-full rounded-xl bg-zinc-50 border border-zinc-300 px-3.5 py-2.5 text-sm text-zinc-950 focus:outline-none"
                     />
                   </div>
                 </div>
 
                 {selectedService && (
-                  <div className="rounded-2xl bg-zinc-950 border border-zinc-800/90 p-3.5 flex items-center justify-between text-sm">
+                  <div className="rounded-2xl bg-zinc-50 border border-zinc-200 p-3.5 flex items-center justify-between text-sm">
                     <div>
-                      <span className="text-zinc-400 block text-xs">Total estimado</span>
-                      <span className="font-semibold text-white">{selectedService.name}</span>
+                      <span className="text-zinc-500 block text-xs">Total estimado</span>
+                      <span className="font-semibold text-zinc-950">{selectedService.name}</span>
                     </div>
-                    <span className="text-xl font-extrabold text-pink-400">
+                    <span className="text-xl font-extrabold" style={{ color: "var(--brand)" }}>
                       ${selectedService.price}
                     </span>
                   </div>
                 )}
 
                 {formError && (
-                  <p className="text-xs text-rose-400 bg-rose-950/30 border border-rose-500/30 rounded-xl p-3">
+                  <p className="text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-3">
                     {formError}
                   </p>
                 )}
@@ -669,7 +742,8 @@ export default function App() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-3 rounded-xl bg-pink-500 hover:bg-pink-400 disabled:opacity-60 text-zinc-950 font-bold text-sm transition flex items-center justify-center gap-2"
+                  style={{ backgroundColor: "var(--brand)", color: "var(--brand-contrast)" }}
+                  className="w-full py-3 rounded-xl hover:opacity-95 disabled:opacity-60 font-bold text-sm transition flex items-center justify-center gap-2"
                 >
                   <CreditCard className="w-4 h-4" />
                   {submitting ? "Confirmando cita..." : "Confirmar Reserva"}
@@ -682,8 +756,8 @@ export default function App() {
         {activeTab === "mis-citas" && (
           <div className="max-w-2xl mx-auto space-y-6">
             <div className="space-y-2">
-              <h2 className="text-2xl font-bold text-white">Consulta tus citas</h2>
-              <p className="text-sm text-zinc-400">
+              <h2 className="text-2xl font-bold text-zinc-950">Consulta tus citas</h2>
+              <p className="text-sm text-zinc-600">
                 Escribe el número de teléfono con el que reservaste para ver tus citas.
               </p>
             </div>
@@ -693,15 +767,15 @@ export default function App() {
               placeholder="Ingresa tu teléfono..."
               value={lookupPhone}
               onChange={(e) => setLookupPhone(e.target.value)}
-              className="w-full rounded-2xl bg-zinc-900 border border-zinc-800 px-4 py-3 text-sm text-white focus:outline-none focus:border-pink-400"
+              className="w-full rounded-2xl bg-white border border-zinc-300 px-4 py-3 text-sm text-zinc-950 focus:outline-none"
             />
 
             {!lookupPhone.trim() ? (
-              <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8 text-center text-sm text-zinc-400">
+              <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-8 text-center text-sm text-zinc-500">
                 Escribe un número de teléfono para buscar tus reservas.
               </div>
             ) : myAppointments.length === 0 ? (
-              <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-8 text-center text-sm text-zinc-400">
+              <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-8 text-center text-sm text-zinc-500">
                 No se encontraron citas con ese teléfono.
               </div>
             ) : (
@@ -709,21 +783,21 @@ export default function App() {
                 {myAppointments.map((app) => (
                   <div
                     key={app.id}
-                    className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-4 flex flex-wrap items-center justify-between gap-3"
+                    className="rounded-2xl border border-zinc-200 bg-white p-4 flex flex-wrap items-center justify-between gap-3"
                   >
                     <div className="space-y-1">
-                      <div className="font-bold text-white">{app.serviceName}</div>
-                      <div className="text-xs text-zinc-400">
+                      <div className="font-bold text-zinc-950">{app.serviceName}</div>
+                      <div className="text-xs text-zinc-600">
                         {app.date} a las {app.time} • {app.barberName} • ${app.price}
                       </div>
                     </div>
                     <span
                       className={`px-3 py-1 rounded-full text-xs font-semibold capitalize ${
                         app.status === "confirmada"
-                          ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"
+                          ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                           : app.status === "completada"
-                          ? "bg-sky-500/15 text-sky-400 border border-sky-500/30"
-                          : "bg-rose-500/15 text-rose-400 border border-rose-500/30"
+                          ? "bg-sky-50 text-sky-700 border border-sky-200"
+                          : "bg-rose-50 text-rose-700 border border-rose-200"
                       }`}
                     >
                       {app.status}
@@ -740,58 +814,59 @@ export default function App() {
             {!user ? (
               <form
                 onSubmit={handleAdminLogin}
-                className="max-w-md mx-auto rounded-3xl border border-zinc-800 bg-zinc-900/70 p-6 space-y-4"
+                className="max-w-md mx-auto rounded-3xl border border-zinc-200 bg-white p-6 space-y-4 shadow-sm"
               >
-                <div className="flex items-center gap-2.5 text-pink-400">
+                <div className="flex items-center gap-2.5" style={{ color: "var(--brand)" }}>
                   <ShieldCheck className="w-6 h-6" />
-                  <h2 className="text-xl font-bold text-white">Acceso de Propietario</h2>
+                  <h2 className="text-xl font-bold text-zinc-950">Acceso de Propietario</h2>
                 </div>
-                <p className="text-xs text-zinc-400">
+                <p className="text-xs text-zinc-600">
                   Inicia sesión con el usuario de correo y contraseña de Firebase Authentication.
                 </p>
 
                 <div className="space-y-1">
-                  <label className="text-xs text-zinc-400">Correo electrónico</label>
+                  <label className="text-xs text-zinc-600">Correo electrónico</label>
                   <input
                     type="email"
                     required
                     value={loginEmail}
                     onChange={(e) => setLoginEmail(e.target.value)}
-                    className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400"
+                    className="w-full rounded-xl bg-zinc-50 border border-zinc-300 px-3.5 py-2.5 text-sm text-zinc-950 focus:outline-none"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs text-zinc-400">Contraseña</label>
+                  <label className="text-xs text-zinc-600">Contraseña</label>
                   <input
                     type="password"
                     required
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
-                    className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400"
+                    className="w-full rounded-xl bg-zinc-50 border border-zinc-300 px-3.5 py-2.5 text-sm text-zinc-950 focus:outline-none"
                   />
                 </div>
 
-                {authError && <p className="text-xs text-rose-400">{authError}</p>}
+                {authError && <p className="text-xs text-rose-600">{authError}</p>}
 
                 <button
                   type="submit"
                   disabled={authLoading}
-                  className="w-full py-2.5 rounded-xl bg-pink-500 hover:bg-pink-400 text-zinc-950 font-bold text-sm transition"
+                  style={{ backgroundColor: "var(--brand)", color: "var(--brand-contrast)" }}
+                  className="w-full py-2.5 rounded-xl hover:opacity-95 font-bold text-sm transition"
                 >
                   {authLoading ? "Ingresando..." : "Entrar al Panel"}
                 </button>
               </form>
             ) : (
               <div className="space-y-8">
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800 pb-4">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 pb-4">
                   <div>
-                    <h2 className="text-2xl font-bold text-white">Panel de Administración</h2>
-                    <p className="text-xs text-zinc-400">Sesión activa: {user.email}</p>
+                    <h2 className="text-2xl font-bold text-zinc-950">Panel de Administración</h2>
+                    <p className="text-xs text-zinc-500">Sesión activa: {user.email}</p>
                   </div>
                   <button
                     onClick={() => signOut(auth)}
-                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-zinc-700 text-sm text-zinc-300 hover:bg-zinc-800 transition"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-zinc-300 text-sm text-zinc-700 hover:bg-zinc-100 transition"
                   >
                     <LogOut className="w-4 h-4" />
                     Cerrar sesión
@@ -799,82 +874,119 @@ export default function App() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4">
-                    <span className="text-xs text-zinc-400">Citas registradas</span>
-                    <div className="text-2xl font-extrabold text-white mt-1">
+                  <div className="rounded-2xl border border-zinc-200 bg-white p-4">
+                    <span className="text-xs text-zinc-500">Citas registradas</span>
+                    <div className="text-2xl font-extrabold text-zinc-950 mt-1">
                       {appointments.length}
                     </div>
                   </div>
-                  <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4">
-                    <span className="text-xs text-zinc-400">Servicios activos</span>
-                    <div className="text-2xl font-extrabold text-pink-400 mt-1">
-                      {services.length}
+                  <div className="rounded-2xl border border-zinc-200 bg-white p-4">
+                    <span className="text-xs text-zinc-500">Confirmadas</span>
+                    <div className="text-2xl font-extrabold text-emerald-600 mt-1">
+                      {confirmedCount}
                     </div>
                   </div>
-                  <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4">
-                    <span className="text-xs text-zinc-400">Ingresos estimados</span>
-                    <div className="text-2xl font-extrabold text-emerald-400 mt-1">
+                  <div className="rounded-2xl border border-zinc-200 bg-white p-4">
+                    <span className="text-xs text-zinc-500">Ingresos estimados</span>
+                    <div className="text-2xl font-extrabold mt-1" style={{ color: "var(--brand)" }}>
                       ${totalRevenue}
                     </div>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <section className="space-y-3">
+                  <h3 className="text-lg font-bold text-zinc-950">Citas recientes</h3>
+                  <div className="space-y-2.5">
+                    {appointments.map((app) => (
+                      <div
+                        key={app.id}
+                        className="rounded-2xl border border-zinc-200 bg-white p-4 flex flex-wrap items-center justify-between gap-3"
+                      >
+                        <div className="space-y-0.5">
+                          <div className="font-semibold text-zinc-950">
+                            {app.clientName} •{" "}
+                            <span style={{ color: "var(--brand)" }}>{app.serviceName}</span>
+                          </div>
+                          <div className="text-xs text-zinc-600">
+                            {app.clientPhone} • {app.date} {app.time} • {app.barberName} • ${app.price}
+                          </div>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <select
+                            value={app.status}
+                            onChange={(e) =>
+                              handleStatusChange(app.id, e.target.value as AppointmentItem["status"])
+                            }
+                            className="rounded-xl bg-zinc-50 border border-zinc-300 px-3 py-1.5 text-xs text-zinc-950"
+                          >
+                            <option value="confirmada">confirmada</option>
+                            <option value="completada">completada</option>
+                            <option value="cancelada">cancelada</option>
+                          </select>
+                          <button
+                            onClick={() => handleDeleteAppointment(app.id)}
+                            className="p-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50"
+                            title="Eliminar cita"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+
+                <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                   <form
                     onSubmit={handleSaveService}
-                    className="lg:col-span-5 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5 space-y-3.5"
+                    className="lg:col-span-5 rounded-2xl border border-zinc-200 bg-white p-5 space-y-3"
                   >
-                    <h3 className="font-bold text-white flex items-center gap-2">
-                      <Plus className="w-4 h-4 text-pink-400" />
+                    <h3 className="text-base font-bold text-zinc-950 flex items-center gap-2">
+                      <Plus className="w-4 h-4" style={{ color: "var(--brand)" }} />
                       {editingServiceId ? "Editar servicio" : "Nuevo servicio"}
                     </h3>
-
                     <input
                       type="text"
                       placeholder="Nombre del servicio"
                       value={svcName}
                       onChange={(e) => setSvcName(e.target.value)}
-                      className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-sm text-white"
+                      className="w-full rounded-xl bg-zinc-50 border border-zinc-300 px-3 py-2 text-sm text-zinc-950"
                     />
-
                     <div className="grid grid-cols-2 gap-2.5">
                       <input
                         type="number"
-                        step="0.01"
                         placeholder="Precio ($)"
                         value={svcPrice}
                         onChange={(e) => setSvcPrice(e.target.value)}
-                        className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-sm text-white"
+                        className="w-full rounded-xl bg-zinc-50 border border-zinc-300 px-3 py-2 text-sm text-zinc-950"
                       />
                       <input
                         type="number"
                         placeholder="Duración (min)"
                         value={svcDuration}
                         onChange={(e) => setSvcDuration(e.target.value)}
-                        className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-sm text-white"
+                        className="w-full rounded-xl bg-zinc-50 border border-zinc-300 px-3 py-2 text-sm text-zinc-950"
                       />
                     </div>
-
                     <input
                       type="text"
                       placeholder="Categoría"
                       value={svcCategory}
                       onChange={(e) => setSvcCategory(e.target.value)}
-                      className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-sm text-white"
+                      className="w-full rounded-xl bg-zinc-50 border border-zinc-300 px-3 py-2 text-sm text-zinc-950"
                     />
-
                     <textarea
-                      rows={2}
-                      placeholder="Descripción breve..."
+                      placeholder="Descripción"
                       value={svcDesc}
                       onChange={(e) => setSvcDesc(e.target.value)}
-                      className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-sm text-white"
+                      className="w-full rounded-xl bg-zinc-50 border border-zinc-300 px-3 py-2 text-sm text-zinc-950"
+                      rows={2}
                     />
-
                     <div className="flex gap-2">
                       <button
                         type="submit"
-                        className="flex-1 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-400 text-zinc-950 font-bold text-sm transition"
+                        style={{ backgroundColor: "var(--brand)", color: "var(--brand-contrast)" }}
+                        className="flex-1 py-2.5 rounded-xl hover:opacity-95 font-bold text-sm"
                       >
                         {editingServiceId ? "Guardar cambios" : "Agregar servicio"}
                       </button>
@@ -885,9 +997,11 @@ export default function App() {
                             setEditingServiceId(null);
                             setSvcName("");
                             setSvcPrice("");
+                            setSvcDuration("45");
+                            setSvcCategory("Cabello");
                             setSvcDesc("");
                           }}
-                          className="px-3 py-2.5 rounded-xl border border-zinc-700 text-xs text-zinc-300"
+                          className="px-3 py-2.5 rounded-xl border border-zinc-300 text-xs text-zinc-700"
                         >
                           Cancelar
                         </button>
@@ -896,32 +1010,31 @@ export default function App() {
                   </form>
 
                   <div className="lg:col-span-7 space-y-2.5">
-                    <h3 className="font-bold text-white">Servicios actuales</h3>
                     {services.map((srv) => (
                       <div
                         key={srv.id}
-                        className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 flex items-center justify-between gap-3"
+                        className="rounded-2xl border border-zinc-200 bg-white p-4 flex items-center justify-between gap-3"
                       >
                         <div>
-                          <div className="font-semibold text-white">
-                            {srv.name}{" "}
-                            <span className="text-pink-400 font-bold ml-1">${srv.price}</span>
+                          <div className="font-semibold text-zinc-950">
+                            {srv.name} •{" "}
+                            <span style={{ color: "var(--brand)" }}>${srv.price}</span>
                           </div>
-                          <div className="text-xs text-zinc-400">
-                            {srv.category} • {srv.durationMin} min — {srv.description}
+                          <div className="text-xs text-zinc-500">
+                            {srv.category} • {srv.durationMin} min
                           </div>
                         </div>
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex gap-2">
                           <button
                             onClick={() => startEditService(srv)}
-                            className="p-2 rounded-lg border border-zinc-700 text-zinc-300 hover:bg-zinc-800"
+                            className="p-2 rounded-xl border border-zinc-300 text-zinc-700 hover:bg-zinc-100"
                             title="Editar"
                           >
                             <Edit3 className="w-4 h-4" />
                           </button>
                           <button
                             onClick={() => handleDeleteService(srv.id)}
-                            className="p-2 rounded-lg border border-rose-500/30 text-rose-400 hover:bg-rose-950/40"
+                            className="p-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50"
                             title="Eliminar"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -930,72 +1043,15 @@ export default function App() {
                       </div>
                     ))}
                   </div>
-                </div>
-
-                <div className="space-y-3">
-                  <h3 className="font-bold text-white text-lg">Agenda de citas</h3>
-                  {appointments.length === 0 ? (
-                    <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6 text-sm text-zinc-400">
-                      Todavía no hay citas agendadas.
-                    </div>
-                  ) : (
-                    <div className="space-y-2.5">
-                      {appointments.map((app) => (
-                        <div
-                          key={app.id}
-                          className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-4 flex flex-wrap items-center justify-between gap-4"
-                        >
-                          <div className="space-y-0.5">
-                            <div className="font-bold text-white">
-                              {app.clientName}{" "}
-                              <span className="text-xs font-normal text-zinc-400">
-                                ({app.clientPhone})
-                              </span>
-                            </div>
-                            <div className="text-xs text-pink-300 font-medium">
-                              {app.serviceName} — ${app.price} • {app.barberName}
-                            </div>
-                            <div className="text-xs text-zinc-400">
-                              Fecha: <strong>{app.date}</strong> a las <strong>{app.time}</strong>
-                            </div>
-                          </div>
-
-                          <div className="flex flex-wrap items-center gap-2">
-                            <select
-                              value={app.status}
-                              onChange={(e) =>
-                                handleStatusChange(
-                                  app.id,
-                                  e.target.value as AppointmentItem["status"]
-                                )
-                              }
-                              className="rounded-xl bg-zinc-950 border border-zinc-700 px-3 py-1.5 text-xs text-white"
-                            >
-                              <option value="confirmada">Confirmada</option>
-                              <option value="completada">Completada</option>
-                              <option value="cancelada">Cancelada</option>
-                            </select>
-                            <button
-                              onClick={() => handleDeleteAppointment(app.id)}
-                              className="p-2 rounded-xl border border-rose-500/30 text-rose-400 hover:bg-rose-950/40"
-                              title="Borrar cita"
-                            >
-                              <Trash2 className="w-4 h-4" />
-                            </button>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
+                </section>
               </div>
             )}
           </div>
         )}
       </main>
 
-      <footer className="border-t border-zinc-900 py-5 text-center text-xs text-zinc-500">
-        {BUSINESS_CONFIG.name} • Sistema de reservas conectado a Firebase
+      <footer className="border-t border-zinc-200 py-5 text-center text-xs text-zinc-500">
+        {BUSINESS_CONFIG.name} • {BUSINESS_CONFIG.address}
       </footer>
     </div>
   );
