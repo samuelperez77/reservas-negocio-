@@ -379,11 +379,11 @@ export default function App() {
       <header className="sticky top-0 z-30 border-b border-zinc-800/90 bg-zinc-950/90 backdrop-blur">
         <div className="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-400">
+            <div className="h-10 w-10 rounded-xl bg-pink-500/15 border border-pink-500/40 flex items-center justify-center text-pink-400">
               <Scissors className="w-5 h-5" />
             </div>
             <div>
-              <span className="block text-[10px] tracking-[0.22em] text-amber-400 font-semibold uppercase">
+              <span className="block text-[10px] tracking-[0.22em] text-pink-400 font-semibold uppercase">
                 {BUSINESS_CONFIG.tagline}
               </span>
               <h1 className="text-lg font-bold tracking-tight text-white">
@@ -397,7 +397,7 @@ export default function App() {
               onClick={() => setActiveTab("reservar")}
               className={`px-3.5 py-1.5 rounded-lg text-sm font-medium transition flex items-center gap-1.5 ${
                 activeTab === "reservar"
-                  ? "bg-amber-500 text-zinc-950 font-semibold"
+                  ? "bg-pink-500 text-zinc-950 font-semibold"
                   : "text-zinc-300 hover:text-white"
               }`}
             >
@@ -408,7 +408,7 @@ export default function App() {
               onClick={() => setActiveTab("mis-citas")}
               className={`px-3.5 py-1.5 rounded-lg text-sm font-medium transition flex items-center gap-1.5 ${
                 activeTab === "mis-citas"
-                  ? "bg-amber-500 text-zinc-950 font-semibold"
+                  ? "bg-pink-500 text-zinc-950 font-semibold"
                   : "text-zinc-300 hover:text-white"
               }`}
             >
@@ -419,7 +419,7 @@ export default function App() {
               onClick={() => setActiveTab("admin")}
               className={`px-3.5 py-1.5 rounded-lg text-sm font-medium transition flex items-center gap-1.5 ${
                 activeTab === "admin"
-                  ? "bg-amber-500 text-zinc-950 font-semibold"
+                  ? "bg-pink-500 text-zinc-950 font-semibold"
                   : "text-zinc-300 hover:text-white"
               }`}
             >
@@ -433,9 +433,9 @@ export default function App() {
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 py-8">
         {activeTab === "reservar" && (
           <div className="space-y-10">
-            <section className="rounded-3xl border border-zinc-800 bg-gradient-to-br from-zinc-900 via-zinc-950 to-amber-950/20 p-6 md:p-10">
+            <section className="rounded-3xl border border-zinc-800 bg-gradient-to-br from-zinc-900 via-zinc-950 to-pink-950/20 p-6 md:p-10">
               <div className="max-w-2xl space-y-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-medium">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/10 border border-pink-500/30 text-pink-300 text-xs font-medium">
                   <Sparkles className="w-3.5 h-3.5" />
                   Agenda disponible en tiempo real
                 </div>
@@ -453,15 +453,15 @@ export default function App() {
                  href={BUSINESS_CONFIG.mapsUrl}
                  target="_blank"
                  rel="noreferrer"
-                 className="inline-flex items-center gap-1.5 hover:text-amber-300 underline decoration-amber-500/50 underline-offset-4 transition"
+                 className="inline-flex items-center gap-1.5 hover:text-pink-300 underline decoration-pink-500/50 underline-offset-4 transition"
                >
-                 <MapPin className="w-4 h-4 text-amber-400" />
+                 <MapPin className="w-4 h-4 text-pink-400" />
                  {BUSINESS_CONFIG.address} (Ver en Google Maps)
                </a>
              </div>
                 <div className="pt-2 flex flex-wrap items-center gap-4 text-sm text-zinc-400">
                   <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="w-4 h-4 text-amber-400" />
+                    <MapPin className="w-4 h-4 text-pink-400" />
                     {BUSINESS_CONFIG.address}
                   </span>
                 </div>
@@ -526,13 +526,13 @@ export default function App() {
                           onClick={() => setSelectedServiceId(srv.id)}
                           className={`text-left rounded-2xl p-5 border transition flex flex-col justify-between gap-3 ${
                             active
-                              ? "border-amber-400 bg-amber-500/10 shadow-lg shadow-amber-500/5"
+                              ? "border-pink-400 bg-pink-500/10 shadow-lg shadow-pink-500/5"
                               : "border-zinc-800 bg-zinc-900/60 hover:border-zinc-700"
                           }`}
                         >
                           <div className="space-y-1.5">
                             <div className="flex items-center justify-between gap-2">
-                              <span className="text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-zinc-800 text-amber-300 font-medium">
+                              <span className="text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-zinc-800 text-pink-300 font-medium">
                                 {srv.category}
                               </span>
                               <span className="text-xs text-zinc-400">{srv.durationMin} min</span>
@@ -543,7 +543,7 @@ export default function App() {
                             </p>
                           </div>
                           <div className="pt-2 border-t border-zinc-800/80 flex items-center justify-between">
-                            <span className="text-lg font-extrabold text-amber-400">
+                            <span className="text-lg font-extrabold text-pink-400">
                               ${srv.price}
                             </span>
                             <span className="text-xs font-medium text-zinc-300 inline-flex items-center gap-1">
@@ -571,13 +571,13 @@ export default function App() {
 
                 <div className="space-y-1.5">
                   <label className="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-                    <Users className="w-3.5 h-3.5 text-amber-400" />
+                    <Users className="w-3.5 h-3.5 text-pink-400" />
                     Especialista
                   </label>
                   <select
                     value={selectedBarberName}
                     onChange={(e) => setSelectedBarberName(e.target.value)}
-                    className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400"
+                    className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400"
                   >
                     {barbers.map((b) => (
                       <option key={b.id} value={b.name}>
@@ -589,7 +589,7 @@ export default function App() {
 
                 <div className="space-y-1.5">
                   <label className="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5 text-amber-400" />
+                    <Calendar className="w-3.5 h-3.5 text-pink-400" />
                     Fecha
                   </label>
                   <input
@@ -597,13 +597,13 @@ export default function App() {
                     min={getTodayISO()}
                     value={selectedDate}
                     onChange={(e) => setSelectedDate(e.target.value)}
-                    className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400"
+                    className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400"
                   />
                 </div>
 
                 <div className="space-y-2">
                   <label className="text-xs font-semibold uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-amber-400" />
+                    <Clock className="w-3.5 h-3.5 text-pink-400" />
                     Horarios disponibles
                   </label>
                   <div className="grid grid-cols-3 gap-2">
@@ -620,8 +620,8 @@ export default function App() {
                             taken
                               ? "border-zinc-800/60 bg-zinc-950/40 text-zinc-600 line-through cursor-not-allowed"
                               : picked
-                              ? "border-amber-400 bg-amber-500 text-zinc-950"
-                              : "border-zinc-800 bg-zinc-950 text-zinc-200 hover:border-amber-500/50"
+                              ? "border-pink-400 bg-pink-500 text-zinc-950"
+                              : "border-zinc-800 bg-zinc-950 text-zinc-200 hover:border-pink-500/50"
                           }`}
                         >
                           {slot}
@@ -641,7 +641,7 @@ export default function App() {
                         placeholder="Ej. Carlos Pérez"
                         value={clientName}
                         onChange={(e) => setClientName(e.target.value)}
-                        className="w-full rounded-xl bg-zinc-950 border border-zinc-800 pl-9 pr-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400"
+                        className="w-full rounded-xl bg-zinc-950 border border-zinc-800 pl-9 pr-3 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400"
                       />
                     </div>
                   </div>
@@ -652,7 +652,7 @@ export default function App() {
                       placeholder="Ej. 0412-0000000"
                       value={clientPhone}
                       onChange={(e) => setClientPhone(e.target.value)}
-                      className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400"
+                      className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400"
                     />
                   </div>
                 </div>
@@ -663,7 +663,7 @@ export default function App() {
                       <span className="text-zinc-400 block text-xs">Total estimado</span>
                       <span className="font-semibold text-white">{selectedService.name}</span>
                     </div>
-                    <span className="text-xl font-extrabold text-amber-400">
+                    <span className="text-xl font-extrabold text-pink-400">
                       ${selectedService.price}
                     </span>
                   </div>
@@ -678,7 +678,7 @@ export default function App() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-60 text-zinc-950 font-bold text-sm transition flex items-center justify-center gap-2"
+                  className="w-full py-3 rounded-xl bg-pink-500 hover:bg-pink-400 disabled:opacity-60 text-zinc-950 font-bold text-sm transition flex items-center justify-center gap-2"
                 >
                   <CreditCard className="w-4 h-4" />
                   {submitting ? "Confirmando cita..." : "Confirmar Reserva"}
@@ -702,7 +702,7 @@ export default function App() {
               placeholder="Ingresa tu teléfono..."
               value={lookupPhone}
               onChange={(e) => setLookupPhone(e.target.value)}
-              className="w-full rounded-2xl bg-zinc-900 border border-zinc-800 px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-400"
+              className="w-full rounded-2xl bg-zinc-900 border border-zinc-800 px-4 py-3 text-sm text-white focus:outline-none focus:border-pink-400"
             />
 
             {!lookupPhone.trim() ? (
@@ -751,7 +751,7 @@ export default function App() {
                 onSubmit={handleAdminLogin}
                 className="max-w-md mx-auto rounded-3xl border border-zinc-800 bg-zinc-900/70 p-6 space-y-4"
               >
-                <div className="flex items-center gap-2.5 text-amber-400">
+                <div className="flex items-center gap-2.5 text-pink-400">
                   <ShieldCheck className="w-6 h-6" />
                   <h2 className="text-xl font-bold text-white">Acceso de Propietario</h2>
                 </div>
@@ -766,7 +766,7 @@ export default function App() {
                     required
                     value={loginEmail}
                     onChange={(e) => setLoginEmail(e.target.value)}
-                    className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400"
+                    className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400"
                   />
                 </div>
 
@@ -777,7 +777,7 @@ export default function App() {
                     required
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
-                    className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400"
+                    className="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400"
                   />
                 </div>
 
@@ -786,7 +786,7 @@ export default function App() {
                 <button
                   type="submit"
                   disabled={authLoading}
-                  className="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition"
+                  className="w-full py-2.5 rounded-xl bg-pink-500 hover:bg-pink-400 text-zinc-950 font-bold text-sm transition"
                 >
                   {authLoading ? "Ingresando..." : "Entrar al Panel"}
                 </button>
@@ -816,7 +816,7 @@ export default function App() {
                   </div>
                   <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4">
                     <span className="text-xs text-zinc-400">Servicios activos</span>
-                    <div className="text-2xl font-extrabold text-amber-400 mt-1">
+                    <div className="text-2xl font-extrabold text-pink-400 mt-1">
                       {services.length}
                     </div>
                   </div>
@@ -834,7 +834,7 @@ export default function App() {
                     className="lg:col-span-5 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5 space-y-3.5"
                   >
                     <h3 className="font-bold text-white flex items-center gap-2">
-                      <Plus className="w-4 h-4 text-amber-400" />
+                      <Plus className="w-4 h-4 text-pink-400" />
                       {editingServiceId ? "Editar servicio" : "Nuevo servicio"}
                     </h3>
 
@@ -883,7 +883,7 @@ export default function App() {
                     <div className="flex gap-2">
                       <button
                         type="submit"
-                        className="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition"
+                        className="flex-1 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-400 text-zinc-950 font-bold text-sm transition"
                       >
                         {editingServiceId ? "Guardar cambios" : "Agregar servicio"}
                       </button>
@@ -914,7 +914,7 @@ export default function App() {
                         <div>
                           <div className="font-semibold text-white">
                             {srv.name}{" "}
-                            <span className="text-amber-400 font-bold ml-1">${srv.price}</span>
+                            <span className="text-pink-400 font-bold ml-1">${srv.price}</span>
                           </div>
                           <div className="text-xs text-zinc-400">
                             {srv.category} • {srv.durationMin} min — {srv.description}
@@ -961,7 +961,7 @@ export default function App() {
                                 ({app.clientPhone})
                               </span>
                             </div>
-                            <div className="text-xs text-amber-300 font-medium">
+                            <div className="text-xs text-pink-300 font-medium">
                               {app.serviceName} — ${app.price} • {app.barberName}
                             </div>
                             <div className="text-xs text-zinc-400">
