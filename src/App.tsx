@@ -445,25 +445,16 @@ export default function App() {
                 <p className="text-zinc-400 text-base md:text-lg">
                   Elige tu servicio, selecciona fecha y hora libre, y confirma tu cita.
                 </p>
-                <p className="text-zinc-400 text-base md:text-lg">
-               Elige tu servicio, selecciona fecha y hora libre, y confirma tu cita.
-             </p>
-             <div className="pt-2 flex flex-wrap items-center gap-4 text-sm text-zinc-400">
-               <a
-                 href={BUSINESS_CONFIG.mapsUrl}
-                 target="_blank"
-                 rel="noreferrer"
-                 className="inline-flex items-center gap-1.5 hover:text-pink-300 underline decoration-pink-500/50 underline-offset-4 transition"
-               >
-                 <MapPin className="w-4 h-4 text-pink-400" />
-                 {BUSINESS_CONFIG.address} (Ver en Google Maps)
-               </a>
-             </div>
                 <div className="pt-2 flex flex-wrap items-center gap-4 text-sm text-zinc-400">
-                  <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="w-4 h-4 text-pink-400" />
-                    {BUSINESS_CONFIG.address}
-                  </span>
+                  <a
+                    href={BUSINESS_CONFIG.mapsUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 hover:text-amber-300 underline decoration-amber-500/50 underline-offset-4 transition"
+                  >
+                    <MapPin className="w-4 h-4 text-amber-400" />
+                    {BUSINESS_CONFIG.address} (Ver en Google Maps)
+                  </a>
                 </div>
               </div>
             </section>
