@@ -545,7 +545,7 @@ export default function App() {
                 <div className="flex items-center justify-between">
                   <h3 className="text-xl font-bold text-zinc-950">1. Selecciona un servicio</h3>
                   <span className="text-xs text-zinc-500">
-                    {services.length} servicios disponibles
+                    {services.length} {services.length === 1 ? "servicio disponible" : "servicios disponibles"}
                   </span>
                 </div>
 
